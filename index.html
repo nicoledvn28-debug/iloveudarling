@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta character="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Happiest Birthday, ma beybiiii!!</title>
+
+<style>
+*{ margin:0;
+   padding:0;
+   box-sizing:border-box;
+   font-family:'Arial' ,sans-serif;}
+   
+ body {background:linear-gradient(135deg,#ffd6e7,#fff5fa);
+       min-height:100vh;
+	   display:flex;
+	   justify-content:center;
+	   align-items:center;
+	   oveflow-x:hidden;}
+	   
+.container {width:90%;
+            max-width:700px;
+			background:white;
+			padding:30px;
+			border-radius:25px;
+			box-shadow:0 10px 30 px rgba(0,0,0,.1);
+			text-align:center;}
+			
+h1{
+
+    color:#ff4d8d;
+
+    margin-bottom:15px;
+
+}
+
+p{
+
+    color:#555;
+
+    line-height:1.8;
+
+}
+
+button{
+
+    border:none;
+
+    cursor:pointer;
+
+    border-radius:12px;
+
+    padding:12px 25px;
+
+    font-size:18px;
+
+    margin:10px;
+
+    transition:.3s;
+
+}
+
+#yesBtn{
+
+    background:#ff4d8d;
+
+    color:white;
+
+}
+
+#noBtn{
+
+    background:#eaeaea;
+
+}
+
+.gallery{
+
+    display:none;
+
+    margin-top:20px;
+
+}
+
+.gallery img{
+
+    width:180px;
+
+    height:220px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+
+    margin:8px;
+
+}
+
+#letter{
+
+    display:none;
+
+    margin-top:25px;
+
+    padding:20px;
+
+    background:#fff7fb;
+
+    border-radius:15px;
+
+}
+
+.heart{
+
+    position:fixed;
+
+    font-size:20px;
+
+    animation:floatUp 5s linear infinite;
+
+    pointer-events:none;
+
+}
+
+@keyframes floatUp{
+
+    from{
+
+        transform:translateY(100vh);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-100px);
+
+        opacity:0;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="C:\Users\Administrator\Downloads\music.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+<h1> BIDEI NA NI YOWBELS </h1>
+<p>
+Someone prepared something special for you... special as you!</>
+<br>
+
+
+<h3>Do you want to open it? 💗</h3>
+
+    <button id="yesBtn" onclick="openSurprise()">YES 💖</button>
+
+    <button id="noBtn" onclick="growYes()">NO 🙄</button>
+
+    <div class="gallery" id="gallery">
+
+        <h2 style="margin-top:20px;color:#ff4d8d;">
+
+            Happy Birthday, Baby! 🎉
+
+        </h2>
+
+        <br>
+
+      
+
+        <img src="C:\Users\Administrator\Downloads\image.jpg" alt="STUDENT PICTURE">
+
+        <img src="C:\Users\Administrator\Downloads\image2.jpg">
+
+        <img src="C:\Users\Administrator\Downloads\image3.jpg">
+
+        <div id="letter">
+
+            <h2>💌 A Simple Message For You 💌</h2>
+
+            <br>
+
+            <p>
+
+                Happy Birthday, baby. ❤️
+
+            </p>
+
+            <br>
+
+            <p>
+
+                I love you always, in all ways.
+
+                Thank you for being the person that you are.
+
+                 I hope
+
+                you never stop believing in yourself and in
+
+                everything you're capable of achieving.
+
+            </p>
+
+            <br>
+
+            <p>
+
+                No matter what happens, I'll always be here
+
+                as your number one supporter.
+
+                I'll celebrate your victories,
+
+                comfort you during difficult days,
+
+                and remind you how amazing you are whenever
+
+                you forget.
+
+            </p>
+
+            <br>
+
+            <p>
+
+                Stay genuine.
+
+                Stay beautiful.
+
+                Stay kind.
+
+                Stay you.
+
+            </p>
+
+            <br>
+
+            <p>
+
+                Thank you for making my life brighter and thank you for choosing me :(
+
+                
+				
+				I am so lucky to know and love you.
+
+            </p>
+
+            <br>
+
+            <h3 style="color:#ff4d8d;">
+
+                Happy Birthday, Baby. 🎂💗
+
+            </h3>
+
+            <h3 style="color:#ff4d8d;">
+
+                I love you always, in all ways.
+
+            </h3>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let size = 18;
+
+function growYes(){
+
+    size += 12;
+
+    document.getElementById("yesBtn").style.fontSize =
+
+    size + "px";
+
+    document.getElementById("yesBtn").style.padding =
+
+    (size/2) + "px " + size + "px";
+
+}
+
+function openSurprise(){
+
+    document.getElementById("gallery").style.display =
+
+    "block";
+
+    document.getElementById("letter").style.display =
+
+    "block";
+
+    document.getElementById("music").play();
+
+    createHearts();
+
+}
+
+function createHearts(){
+
+    setInterval(()=>{
+
+        let heart =
+
+        document.createElement("div");
+
+        heart.innerHTML = "💗";
+
+        heart.className = "heart";
+
+        heart.style.left =
+
+        Math.random()*100 + "vw";
+
+        heart.style.fontSize =
+
+        (Math.random()*20+15)+"px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+
+            heart.remove();
+
+        },5000);
+
+    },300);
+
+}
+
+</script>
+
+</body>
+
+</html>
